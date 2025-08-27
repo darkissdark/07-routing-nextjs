@@ -12,7 +12,7 @@ export default function NotePreview() {
   const params = useParams();
   const id = Array.isArray(params.id) ? params.id[0] : params.id;
 
-  const { data } = useQuery<Note>({
+  const { data, isLoading, error } = useQuery<Note>({
     queryKey: ["note", id],
     queryFn: () => {
       if (!id) throw new Error("No note ID provided");
@@ -20,6 +20,14 @@ export default function NotePreview() {
     },
     refetchOnMount: false,
   });
+
+  if (isLoading) {
+    return <Modal onClose={() => close()}>Loading, please wait...</Modal>;
+  }
+
+  if (error || !data) {
+    return <Modal onClose={() => close()}>Something went wrong.</Modal>;
+  }
 
   const close = () => router.back();
 
