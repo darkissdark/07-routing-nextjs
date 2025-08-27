@@ -6,6 +6,7 @@ import {
 import { fetchNotes } from "@/lib/api";
 import Notes from "./Notes.client";
 import { FilterTag } from "@/types/note";
+import { notFound } from "next/navigation";
 
 type NotesPageProps = {
   params: Promise<{ slug?: string[] }>;
@@ -25,6 +26,8 @@ export default async function NotesPage({ params }: NotesPageProps) {
     const urlTag = slug[0];
     if (isNoteTag(urlTag)) {
       tag = urlTag;
+    } else {
+      notFound();
     }
   }
 
