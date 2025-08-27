@@ -2,15 +2,17 @@
 
 import { fetchNoteById } from "@/lib/api";
 import css from "./NotePreview.module.css";
-import { useParams, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import { useQuery } from "@tanstack/react-query";
 import type { Note } from "@/types/note";
 import Modal from "@/components/Modal/Modal";
 
-export default function NotePreview() {
+type NotePreviewProps = {
+  id: string;
+};
+
+export default function NotePreview({ id }: NotePreviewProps) {
   const router = useRouter();
-  const params = useParams();
-  const id = Array.isArray(params.id) ? params.id[0] : params.id;
 
   const { data, isLoading, error } = useQuery<Note>({
     queryKey: ["note", id],
